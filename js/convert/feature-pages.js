@@ -295,10 +295,17 @@
       }
       return u;
     }catch(e){
-      if((e.response&&e.response.status===401)||String(e.message||'').includes('Authentication')){
+      // Only leave the app on definitive JWT failure — never on slow network
+      if(e.response&&e.response.status===401){
         location.href='/login.html';
+        return null;
       }
       console.warn('loadProfile failed',e);
+      try{
+        if(typeof showNetworkStayToast==='function'){
+          showNetworkStayToast('Some content could not load. You are still signed in — reload when your connection improves.');
+        }
+      }catch(_){}
       return null;
     }
   }
@@ -5762,7 +5769,7 @@ async function adminStockShares(){
 <div class="flex items-center justify-between mb-5">
   <div>
     <h1 class="text-white text-lg font-medium">All Courses</h1>
-    <p class="text-[#555] text-[.78rem]">Digital Figtop learning library</p>
+    <p class="text-[#555] text-[.78rem]">Digital-grownt learning library</p>
   </div>
   <a href="/user/my-courses.html" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#1e1e1e] bg-[#111] text-[.78rem] text-[#aaa] hover:text-white">
     <i class="fa-solid fa-graduation-cap"></i> My Courses
@@ -5819,7 +5826,7 @@ ${courses.length?courses.map(c=>{
   </div>
 </div>
 <div class="grid grid-cols-3 gap-2 text-center text-[.72rem] text-[#555] mb-4">
-  <div><div class="uppercase tracking-wide mb-1">Created by</div><div class="text-white">Digital Figtop</div></div>
+  <div><div class="uppercase tracking-wide mb-1">Created by</div><div class="text-white">Digital-grownt</div></div>
   <div><div class="uppercase tracking-wide mb-1">Category</div><div class="text-white">${esc(c.category||'—')}</div></div>
   <div><div class="uppercase tracking-wide mb-1">Updated</div><div class="text-white">${esc(updated)}</div></div>
 </div>
@@ -6983,7 +6990,7 @@ ${active.length?`<div class="space-y-4">${active.map(s=>{
           // try admin-style upload endpoint
           const fd=new FormData();
           fd.append('file',file);
-          fd.append('upload_preset', (window.CLOUDINARY_UPLOAD_PRESET||'digital_figtop'));
+          fd.append('upload_preset', (window.CLOUDINARY_UPLOAD_PRESET||'digital_grownt'));
           try{
             const cloudName=window.CLOUDINARY_CLOUD_NAME||'';
             if(cloudName){
