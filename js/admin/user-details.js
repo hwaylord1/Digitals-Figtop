@@ -239,7 +239,7 @@
     setInfo('Nationality', u.country || 'Not specified');
     setInfo('Registered', u.createdAt ? new Date(u.createdAt).toLocaleString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: '2-digit', hour: 'numeric', minute: '2-digit' }) : 'Not available');
 
-    document.title = `Manage ${name} — Digital Figtop`;
+    document.title = `Manage ${name} — Digital-grownt`;
 
     const walker = document.createTreeWalker(
       document.body,
@@ -596,7 +596,7 @@
       if (
         href.includes(
           '/admin/dashboard/delsystemuser/'
-        )
+        ) || a.id === 'confirm-delete-user'
       ) {
         a.onclick = async e => {
           e.preventDefault();
@@ -642,7 +642,49 @@
               );
             }
           } catch (err) {
-            const msg = (err && err.responseData && err.responseData.message) || (err && err.message) || 'Could not delete user';
+            const msg =
+              (err && err.responseData && err.responseData.message) ||
+              (err && err.message) ||
+              'Could not delete user';
+            toast(msg, false);
+          }
+        };
+      }
+
+      if (
+        href.includes(
+          '/admin/dashboard/clear-user-sessions/'
+        ) || a.id === 'confirm-clear-sessions'
+      ) {
+        a.onclick = async e => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (
+            !confirm(
+              `Clear all active sessions/cookies for ${name}? They will need to log in again.`
+            )
+          ) {
+            return;
+          }
+          try {
+            const rr = await api(
+              `/admin/dashboard/clear-user-sessions/${encodeURIComponent(id)}`,
+              {
+                method: 'POST',
+                headers: { Accept: 'application/json' }
+              }
+            );
+            const dd = await rr.json().catch(() => ({}));
+            if (rr.ok) {
+              toast(dd.message || 'User sessions cleared successfully');
+            } else {
+              toast(dd.message || 'Could not clear sessions', false);
+            }
+          } catch (err) {
+            const msg =
+              (err && err.responseData && err.responseData.message) ||
+              (err && err.message) ||
+              'Could not clear sessions';
             toast(msg, false);
           }
         };
@@ -730,7 +772,10 @@
           toast(data.message || 'Updated successfully');
           setTimeout(() => location.reload(), 750);
         } catch (error) {
-          toast(error.message || 'Update failed', false);
+          const msg = (error && error.responseData && error.responseData.message)
+            || (error && error.message)
+            || 'Update failed';
+          toast(msg, false);
         } finally {
           if (submit) { submit.disabled = false; submit.innerHTML = original || 'Submit'; }
         }
