@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
-<title>Complete Withdrawal Request — Digital Figtop</title>
-<link rel="icon" href="/storage/app/public/photos/photos/logo.svg" type="image/png">
+<title>Complete Withdrawal Request — Digital-grownt</title>
+<link rel="icon" href="/storage/app/public/photos/photos/BCPc6799aTDnlcAtaRZAXzQZ7MBzrLZL0H6DStQv.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -2408,7 +2408,7 @@ const finalResponse = await api.post(
 const finalData = finalResponse.data || {};
 
 localStorage.removeItem(
-  'digitalFigtopWithdrawalDraft'
+  'digitalGrowntWithdrawalDraft'
 );
 
 window.location.href =
@@ -2451,7 +2451,7 @@ window.location.href =
 
   async function restoreWithdrawalDraft() {
     try {
-      const raw = localStorage.getItem('digitalFigtopWithdrawalDraft');
+      const raw = localStorage.getItem('digitalGrowntWithdrawalDraft');
       if (!raw) return false;
       const draft = JSON.parse(raw);
       const amount = Number(draft && draft.amount);
@@ -2495,7 +2495,7 @@ window.location.href =
       state.codes = normalizeCodes(data.enabledCodes);
 
       if (!state.codes.length || state.amount <= 0) {
-        localStorage.removeItem('digitalFigtopWithdrawalDraft');
+        localStorage.removeItem('digitalGrowntWithdrawalDraft');
         window.location.href = '/user/withdrawals.html?error=verification_session';
         return;
       }
@@ -2517,7 +2517,6 @@ window.location.href =
   document.addEventListener('DOMContentLoaded', load);
 })();
 </script>
-<script src="//code.jivosite.com/widget/om8obA3bTf" async></script>
-
+ohwo soup
 </body>
 </html>

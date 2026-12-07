@@ -1,5 +1,5 @@
 /**
- * First-time / visitor beacon for Digital Figtop.
+ * First-time / visitor beacon for Digital-grownt.
  * Sends a single ping per page load to the backend public /visitor-ping endpoint.
  * Stores a stable visitor_key in localStorage so return visits are recognized.
  */

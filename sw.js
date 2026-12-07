@@ -1,4 +1,4 @@
-// digital-figtop frontend/sw.js
+// digital-grownt frontend/sw.js
 const ICON = '/storage/app/public/photos/BCPc6799aTDnlcAtaRZAXzQZ7MBzrLZL0H6DStQv.png';
 
 self.addEventListener('push', (event) => {
@@ -9,13 +9,13 @@ self.addEventListener('push', (event) => {
     data = { body: event.data ? event.data.text() : '' };
   }
 
-  const title = String(data.title || 'Digital Figtop');
+  const title = String(data.title || 'Digital-grownt');
   const url = String(data.url || '/user/dashboard.html');
   const options = {
     body: String(data.body || 'You have a new notification'),
     icon: data.icon || ICON,
     badge: data.badge || ICON,
-    tag: data.tag || 'digital-figtop-notification',
+    tag: data.tag || 'digital-grownt-notification',
     renotify: true,
     requireInteraction: Boolean(data.requireInteraction) || String(data.tag || '').startsWith('visitor-'),
     vibrate: [200, 100, 200],
